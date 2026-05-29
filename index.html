@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Третий закон Кеплера — сравнение орбит</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topline" id="top">
+    <a class="brand" href="#top" aria-label="Наверх">
+      <span class="brand-mark">K<sup>3</sup></span>
+      <span>
+        <b>Kepler Lab</b>
+        <small>orbital mechanics</small>
+      </span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <article class="hero-card card card--glass">
+        <p class="kicker">Интерактивная модель</p>
+        <h1>Третий закон Кеплера</h1>
+        <p class="hero-subtitle">Сравнение орбит планет вокруг одной звезды</p>
+        <p class="hero-text">
+          Модель позволяет наблюдать движение планет по круговым орбитам и экспериментально убедиться,
+          что отношение \(T^{2}/a^{3}\) одинаково для всех тел, обращающихся вокруг одной звезды.
+          Период обращения, табличные значения и график рассчитываются автоматически.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn--glow" id="scrollToSim" type="button">Перейти к модели</button>
+          <button class="btn btn--outline" id="scrollToTheory" type="button">Теоретическая часть</button>
+        </div>
+      </article>
+
+      <article class="author-panel card card--deep">
+        <p class="kicker kicker--nebula">Автор проекта</p>
+        <h2>Старовойтов Герман Станиславович</h2>
+        <p>
+          Проект демонстрирует справедливость третьего закона Кеплера
+          с помощью интерактивной Canvas-модели, таблицы измерений и графика проверки закона.
+        </p>
+        <div class="author-tags">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Canvas</span>
+        </div>
+      </article>
+
+      <article class="purpose-panel card card--glass">
+        <p class="kicker kicker--small">Смысл модели</p>
+        <h3 class="purpose-title">Что доказываем?</h3>
+        <p class="purpose-text">
+          Если для каждой планеты вычислить квадрат периода \(T^{2}\) и куб большой полуоси \(a^{3}\),
+          то отношение \(T^{2}/a^{3}\) остаётся постоянным для одной и той же звезды.
+        </p>
+      </article>
+    </section>
+
+    <section class="section theory" id="theory">
+      <div class="theory-header">
+        <h2>Теоретическое обоснование</h2>
+        <p>
+          Планеты в модели движутся по круговым орбитам вокруг центральной звезды.
+          Взаимное притяжение между планетами не учитывается — это допустимое упрощение,
+          позволяющее получить устойчивую и воспроизводимую проверку закона.
+        </p>
+      </div>
+
+      <div class="formula-grid">
+        <article class="formula-tile card card--glass">
+          <span class="chip">полная запись</span>
+          <div class="formula">\[T^{2}=\frac{4\pi^{2}}{GM}a^{3}\]</div>
+          <p><b>T</b> — период обращения, <b>a</b> — большая полуось, <b>M</b> — масса звезды, <b>G</b> — гравитационная постоянная.</p>
+        </article>
+        <article class="formula-tile card card--glass">
+          <span class="chip">в модели</span>
+          <div class="formula">\[T=\sqrt{\frac{a^{3}}{M}}\]</div>
+          <p>В условных единицах при \(M=1\) получаем \(T^{2}=a^{3}\).</p>
+        </article>
+        <article class="formula-tile card card--glass">
+          <span class="chip">проверка</span>
+          <div class="formula">\[\frac{T^{2}}{a^{3}}=\frac{1}{M}\]</div>
+          <p>При изменении массы звезды меняется и постоянная. Чем больше \(M\), тем меньше периоды.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section sim-section" id="simulation">
+      <div class="lab-header">
+        <div>
+          <h2>Лабораторный стенд</h2>
+          <p>Орбитальная модель с возможностью изменения параметров в реальном времени.</p>
+        </div>
+        <div class="law-badge" id="lawBadge">T²/a³ = 1.000 = 1/M</div>
+      </div>
+
+      <div class="lab-grid">
+        <aside class="control-panel card card--glass" aria-label="Панель управления">
+          <div class="panel-section panel-section--actions">
+            <h3>Управление</h3>
+            <div class="transport">
+              <button class="round-btn round-btn--play" id="playPause" type="button" aria-label="Старт или пауза">&#9654;</button>
+              <button class="round-btn" id="alignRay" type="button" title="Поставить планеты на один луч">&#10226;</button>
+              <button class="text-btn" id="resetModel" type="button" onclick="location.reload()">Сбросить</button>
+              <button class="visually-hidden" id="resetTime" type="button" tabindex="-1" aria-hidden="true">reset hidden</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <label class="slider-field">
+              <span>Масса звезды M <b id="massLabel">1.00</b></span>
+              <input type="range" id="starMass" min="0.30" max="3.00" step="0.01" value="1.00" />
+            </label>
+            <label class="slider-field">
+              <span>Скорость &times;<b id="animSpeedLabel">1.0</b></span>
+              <input type="range" id="animSpeed" min="0.10" max="4.00" step="0.10" value="1.00" />
+            </label>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-row-title">
+              <h3>Планеты</h3>
+            </div>
+            <div id="planetControls" class="planet-controls"></div>
+            <div class="planet-actions">
+              <button class="mini-btn" id="addPlanet" type="button">+ добавить</button>
+              <button class="mini-btn" id="removePlanet" type="button">- убрать</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h3>Отображение</h3>
+            <label class="toggle"><input type="checkbox" id="showTrails" checked /><span></span>Следы</label>
+            <label class="toggle"><input type="checkbox" id="showLabels" checked /><span></span>Подписи</label>
+            <label class="toggle"><input type="checkbox" id="showLawText" checked /><span></span>Закон на сцене</label>
+          </div>
+        </aside>
+
+        <article class="canvas-wrap card card--space">
+          <div class="canvas-status">
+            <span class="status-pill" id="playState">Пауза</span>
+            <span>t = <b id="timeValue">0.00</b></span>
+            <span>скорость &times;<b id="speedValue">1.0</b></span>
+          </div>
+          <canvas id="orbitCanvas" width="1500" height="820" aria-label="Анимация движения планет по орбитам"></canvas>
+        </article>
+      </div>
+    </section>
+
+    <section class="section analysis-section" id="analysis">
+      <div class="analysis-grid">
+        <article class="data-panel card card--glass">
+          <div class="panel-head">
+            <h2>Таблица значений</h2>
+            <span class="chip">автоматический расчёт</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Планета</th><th>a</th><th>T</th><th>T²</th><th>a³</th><th>T²/a³</th></tr>
+              </thead>
+              <tbody id="dataTable"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="graph-panel card card--space">
+          <div class="panel-head">
+            <h2>График T²(a³)</h2>
+          </div>
+          <canvas id="graphCanvas" width="760" height="480" aria-label="График зависимости T² от a³"></canvas>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Проект Старовойтова Г. С.<br>2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
